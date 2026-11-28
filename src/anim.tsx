@@ -138,50 +138,6 @@ export function Float({ children, amplitude = 8, duration = 3200, delay = 0, sty
   return <Animated.View style={[style, { transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -amplitude] }) }] }]}>{children}</Animated.View>
 }
 
-/** Mancha de color difuminada que se desplaza despacio (fondos). */
-export function Blob({ size, color, top, left, right, bottom, drift = 40, duration = 9000 }: { size: number; color: string; top?: number; left?: number | string; right?: number | string; bottom?: number; drift?: number; duration?: number }) {
-  const reduced = useReducedMotion()
-  const [v] = useState(() => new Animated.Value(0))
-
-  useEffect(() => {
-    if (reduced) return
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(v, { toValue: 1, duration, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
-        Animated.timing(v, { toValue: 0, duration, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
-      ]),
-    )
-    loop.start()
-    return () => loop.stop()
-  }, [reduced, duration, v])
-
-  const blur = Platform.OS === 'web' ? ({ filter: 'blur(70px)' } as object) : null
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={[
-        {
-          position: 'absolute',
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          backgroundColor: color,
-          top,
-          left: left as number | undefined,
-          right: right as number | undefined,
-          bottom,
-          transform: [
-            { translateX: v.interpolate({ inputRange: [0, 1], outputRange: [0, drift] }) },
-            { translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -drift * 0.7] }) },
-            { scale: v.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) },
-          ],
-        },
-        blur,
-      ]}
-    />
-  )
-}
-
 /** Devuelve un número que sube de 0 a `target` cuando `show` es true. */
 export function useCountUp(target: number, show: boolean, duration = 1400) {
   const reduced = useReducedMotion()

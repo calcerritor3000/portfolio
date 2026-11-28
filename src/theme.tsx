@@ -9,38 +9,44 @@ export interface Palette {
   muted: string
   border: string
   accent: string
+  /** Texto sobre un fondo de color acento (botón principal) */
+  onAccent: string
   accent2: string
   accentSoft: string
   success: string
   shadow: string
 }
 
+// Identidad propia: fondo cálido tipo papel, tinta casi negra y un único acento terracota.
+// Sin degradados ni brillos; el contraste del texto secundario supera 7:1 en ambos modos.
 const light: Palette = {
-  bg: '#f6f7fb',
+  bg: '#f6f4ef',
   surface: '#ffffff',
-  surface2: '#f0f2f8',
-  text: '#0f172a',
-  muted: '#526079',
-  border: '#e3e7f0',
-  accent: '#5b5bf0',
-  accent2: '#06b6d4',
-  accentSoft: '#ececff',
-  success: '#16a34a',
-  shadow: 'rgba(40, 50, 120, 0.12)',
+  surface2: '#eeebe3',
+  text: '#1c1b17',
+  muted: '#46443d',
+  border: '#dcd8cc',
+  accent: '#c2410c',
+  onAccent: '#ffffff',
+  accent2: '#9a3412',
+  accentSoft: '#fbe6d9',
+  success: '#15803d',
+  shadow: 'rgba(28, 27, 23, 0.07)',
 }
 
 const dark: Palette = {
-  bg: '#080c18',
-  surface: '#10162a',
-  surface2: '#161e38',
-  text: '#e8eaf2',
-  muted: '#9aa4bd',
-  border: '#222c48',
-  accent: '#8b8bff',
-  accent2: '#22d3ee',
-  accentSoft: '#1b2250',
+  bg: '#131311',
+  surface: '#1b1a17',
+  surface2: '#24231f',
+  text: '#f3f0e8',
+  muted: '#c2bdb0',
+  border: '#34322c',
+  accent: '#ff8a4c',
+  onAccent: '#131311',
+  accent2: '#fdba74',
+  accentSoft: '#3a2418',
   success: '#4ade80',
-  shadow: 'rgba(0, 0, 0, 0.45)',
+  shadow: 'rgba(0, 0, 0, 0.3)',
 }
 
 export type Mode = 'light' | 'dark'

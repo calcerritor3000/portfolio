@@ -1,20 +1,19 @@
 import { Fragment, useContext } from 'react'
 import { Image, Pressable, StyleSheet, View } from 'react-native'
-import { LinearGradient } from 'expo-linear-gradient'
-import { Appear, Blink, Blob, Float, Pulse, ReadyContext, Reveal, useCountUp } from '../anim'
-import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
+import { Appear, Blink, Pulse, ReadyContext, Reveal, useCountUp } from '../anim'
+import { GitHubIcon, LinkedInIcon } from './Icons'
 import { Button, Card, Container, open3D, openUrl, Txt } from './ui'
 import { links } from '../data/content'
 import { useLang } from '../i18n'
 import { font, useLayout, useTheme } from '../theme'
 
 const CODE = {
-  k: '#c4a7ff',
-  v: '#7dd3fc',
-  p: '#93c5fd',
-  s: '#86efac',
-  b: '#fdba74',
-  base: '#cdd6f4',
+  k: '#ff8a4c',
+  v: '#f3f0e8',
+  p: '#e8c07d',
+  s: '#a8cc8c',
+  b: '#ff8a4c',
+  base: '#b5b0a3',
 }
 
 type Token = [color: string, text: string]
@@ -54,13 +53,12 @@ function CodeCard({ ready }: { ready: boolean }) {
   const LINES = codeLines(lang)
   return (
     <Appear show={ready} dir="right" distance={60} delay={300} duration={900}>
-      <Float amplitude={7} duration={3600}>
-        <View style={styles.code} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={styles.code} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <View style={styles.codeBar}>
             <View style={[styles.dot, { backgroundColor: '#ff5f57' }]} />
             <View style={[styles.dot, { backgroundColor: '#febc2e' }]} />
             <View style={[styles.dot, { backgroundColor: '#28c840' }]} />
-            <Txt size={12.5} color="#7d88ad" style={{ marginLeft: 10, fontFamily: font.mono }}>
+            <Txt size={12.5} color="#8f8a7e" style={{ marginLeft: 10, fontFamily: font.mono }}>
               jorge.ts
             </Txt>
           </View>
@@ -80,8 +78,7 @@ function CodeCard({ ready }: { ready: boolean }) {
               </Appear>
             ))}
           </View>
-        </View>
-      </Float>
+      </View>
     </Appear>
   )
 }
@@ -137,28 +134,19 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
 
   return (
     <View style={{ paddingTop: (isDesktop ? 96 : 64) + 64, overflow: 'hidden' }}>
-      <LinearGradient
-        pointerEvents="none"
-        colors={[colors.accentSoft, colors.bg, colors.bg]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
-      <Blob size={420} color={`${colors.accent}55`} top={-80} left={-120} drift={60} />
-      <Blob size={380} color={`${colors.accent2}40`} top={120} right={-100} drift={50} duration={11000} />
 
       <Container style={{ flexDirection: isDesktop ? 'row' : 'column', alignItems: isDesktop ? 'center' : 'stretch', gap: 48 }}>
         <View style={{ flex: isDesktop ? 1.15 : undefined }}>
           <Appear show={ready} dir="up" delay={100} style={{ maxWidth: '100%' }}>
             <View style={styles.intro}>
-              <LinearGradient colors={[colors.accent, colors.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.avatarRing}>
+              <View style={[styles.avatarRing, { borderColor: colors.accent }]}>
                 <Image
                   source={links.photo}
                   accessibilityLabel={t.ui.photoAlt}
                   resizeMode="cover"
                   style={[styles.avatar, { borderColor: colors.bg }]}
                 />
-              </LinearGradient>
+              </View>
               <View style={[styles.badge, { backgroundColor: colors.surface, borderColor: colors.border, flexShrink: 1 }]}>
                 <Pulse color={colors.success} />
                 <Txt size={13.5} muted style={{ flexShrink: 1 }}>
@@ -195,10 +183,10 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
             </Txt>
           </Appear>
           <Appear show={ready} dir="up" delay={560} style={styles.actions}>
-            <Button label={t.ui.explore3d} variant="primary" onPress={open3D} />
-            <Button label={t.ui.seeProjects} onPress={() => onNavigate('proyectos')} />
-            <Button label={t.ui.downloadCv} onPress={() => openUrl(links.cv)} />
-            <Button label={t.ui.writeMe} icon={<MailIcon size={18} color={colors.text} />} onPress={() => onNavigate('contacto')} />
+            {/* Un único botón principal; el resto, con menos peso visual */}
+            <Button label={t.ui.seeProjects} variant="primary" onPress={() => onNavigate('proyectos')} />
+            <Button label={t.ui.explore3d} onPress={open3D} />
+            <Button label={t.ui.downloadCv} variant="text" onPress={() => openUrl(links.cv)} />
           </Appear>
           <Appear show={ready} dir="up" delay={680} style={styles.socials}>
             <SocialButton label="GitHub" url={links.github}>
@@ -229,8 +217,8 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
 
 const styles = StyleSheet.create({
   intro: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  avatarRing: { width: 108, height: 108, borderRadius: 54, padding: 4 },
-  avatar: { width: 100, height: 100, borderRadius: 50, borderWidth: 3 },
+  avatarRing: { width: 108, height: 108, borderRadius: 54, padding: 3, borderWidth: 2 },
+  avatar: { width: 98, height: 98, borderRadius: 49, borderWidth: 0 },
   badge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -247,12 +235,11 @@ const styles = StyleSheet.create({
   socials: { flexDirection: 'row', gap: 14, marginTop: 28 },
   social: { width: 42, height: 42, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   code: {
-    backgroundColor: '#0d1224',
+    backgroundColor: '#1c1b17',
     borderWidth: 1,
-    borderColor: '#263055',
-    borderRadius: 20,
+    borderColor: '#34322c',
+    borderRadius: 14,
     overflow: 'hidden',
-    transform: [{ rotate: '1.5deg' }],
   },
   codeBar: {
     flexDirection: 'row',
@@ -260,9 +247,9 @@ const styles = StyleSheet.create({
     gap: 7,
     paddingVertical: 12,
     paddingHorizontal: 16,
-    backgroundColor: '#141b36',
+    backgroundColor: '#24231f',
     borderBottomWidth: 1,
-    borderBottomColor: '#263055',
+    borderBottomColor: '#34322c',
   },
   dot: { width: 11, height: 11, borderRadius: 6 },
   stats: { flexDirection: 'row', flexWrap: 'wrap', padding: 12 },

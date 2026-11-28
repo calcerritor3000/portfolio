@@ -14,7 +14,6 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native'
-import { LinearGradient } from 'expo-linear-gradient'
 import { Reveal } from '../anim'
 import { track } from '../analytics'
 import { font, fontWeight, MAX_WIDTH, useLayout, useTheme } from '../theme'
@@ -100,7 +99,7 @@ export function Container({ children, style }: { children: ReactNode; style?: St
 interface ButtonProps {
   label: string
   onPress: () => void
-  variant?: 'primary' | 'default' | 'light' | 'ghost'
+  variant?: 'primary' | 'default' | 'light' | 'ghost' | 'text'
   small?: boolean
   icon?: ReactNode
 }
@@ -108,12 +107,17 @@ interface ButtonProps {
 export function Button({ label, onPress, variant = 'default', small, icon }: ButtonProps) {
   const { colors } = useTheme()
   const padding = small ? { paddingVertical: 8, paddingHorizontal: 16 } : { paddingVertical: 12, paddingHorizontal: 22 }
-  const textColor = variant === 'primary' ? '#fff' : variant === 'light' ? '#1e1b4b' : variant === 'ghost' ? '#fff' : colors.text
+  const textColor = variant === 'primary' ? colors.onAccent : variant === 'light' ? '#1c1b17' : variant === 'ghost' ? '#fff' : colors.text
 
   const content = (
     <View style={[styles.btnInner, padding]}>
       {icon}
-      <Txt size={small ? 14 : 15} weight="semibold" color={textColor} style={{ flexShrink: 1 }}>
+      <Txt
+        size={small ? 14 : 15}
+        weight="semibold"
+        color={textColor}
+        style={[{ flexShrink: 1 }, variant === 'text' && { textDecorationLine: 'underline', textDecorationColor: colors.border }]}
+      >
         {label}
       </Txt>
     </View>
@@ -128,17 +132,12 @@ export function Button({ label, onPress, variant = 'default', small, icon }: But
         variant === 'default' && { backgroundColor: colors.surface, borderColor: hovered ? colors.accent : colors.border },
         variant === 'light' && { backgroundColor: '#fff', borderColor: '#fff' },
         variant === 'ghost' && { backgroundColor: 'rgba(255,255,255,0.12)', borderColor: 'rgba(255,255,255,0.3)' },
-        variant === 'primary' && { borderColor: 'transparent', overflow: 'hidden' },
+        variant === 'primary' && { backgroundColor: colors.accent, borderColor: colors.accent },
+        variant === 'text' && { borderColor: 'transparent', backgroundColor: hovered ? colors.surface2 : 'transparent' },
         { opacity: pressed ? 0.85 : 1, transform: [{ translateY: hovered ? -2 : 0 }] },
       ]}
     >
-      {variant === 'primary' ? (
-        <LinearGradient colors={[colors.accent, colors.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}>
-          {content}
-        </LinearGradient>
-      ) : (
-        content
-      )}
+      {content}
     </Pressable>
   )
 }
@@ -162,7 +161,7 @@ export function Chip({ label, accent }: { label: string; accent?: boolean }) {
 const APressable = Animated.createAnimatedComponent(Pressable)
 
 /** Tarjeta que se eleva suavemente al pasar el ratón por encima. */
-export function Card({ children, style, lift = 6 }: { children: ReactNode; style?: StyleProp<ViewStyle>; lift?: number }) {
+export function Card({ children, style, lift = 3 }: { children: ReactNode; style?: StyleProp<ViewStyle>; lift?: number }) {
   const { colors } = useTheme()
   const [v] = useState(() => new Animated.Value(0))
   const to = (toValue: number) => Animated.timing(v, { toValue, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start()
@@ -203,8 +202,8 @@ export function Section({ id, eyebrow, title, subtitle, children, onLayout }: Se
     <View onLayout={(e) => onLayout(id, e)}>
       <Container style={{ paddingTop: isMobile ? 56 : 80 }}>
         <Reveal>
-          <Txt size={12.5} weight="bold" color={colors.accent} style={{ letterSpacing: 1.6, textTransform: 'uppercase', marginBottom: 6 }}>
-            {eyebrow}
+          <Txt size={14} weight="semibold" color={colors.accent} style={{ fontFamily: font.mono, marginBottom: 8 }}>
+            {'// ' + eyebrow.toLowerCase()}
           </Txt>
           <Txt size={isMobile ? 28 : 40} weight="extrabold" style={{ lineHeight: isMobile ? 34 : 46, letterSpacing: -1 }}>
             {title}
@@ -228,9 +227,9 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
     borderRadius: 20,
-    shadowOffset: { width: 0, height: 12 },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 1,
-    shadowRadius: 32,
+    shadowRadius: 6,
     overflow: 'hidden',
   },
 })

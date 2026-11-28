@@ -1,6 +1,5 @@
 import { Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native'
-import { LinearGradient } from 'expo-linear-gradient'
-import { Float, Pop } from '../anim'
+import { Pop } from '../anim'
 import { Card, Reveal, Section, Txt } from './ui'
 import { links } from '../data/content'
 import { useLang } from '../i18n'
@@ -16,16 +15,14 @@ export function About({ onLayout }: { onLayout: (id: string, e: LayoutChangeEven
     <Section id="sobre-mi" eyebrow={a.eyebrow} title={a.title} onLayout={onLayout}>
       <View style={{ flexDirection: isDesktop ? 'row' : 'column', gap: isDesktop ? 48 : 28, alignItems: isDesktop ? 'flex-start' : 'stretch' }}>
         <Reveal dir="left" style={{ alignItems: 'center', alignSelf: isDesktop ? 'flex-start' : 'center' }}>
-          <Float amplitude={6} duration={4200}>
-            <LinearGradient colors={[colors.accent, colors.accent2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.frame}>
+          <View style={[styles.frame, { borderColor: colors.border, backgroundColor: colors.surface }]}>
               <Image
                 source={links.photo}
                 accessibilityLabel={t.ui.photoAlt}
                 resizeMode="cover"
                 style={[styles.photo, { width: isMobile ? 220 : 260, height: isMobile ? 260 : 310, borderColor: colors.bg }]}
               />
-            </LinearGradient>
-          </Float>
+          </View>
         </Reveal>
 
         <View style={{ flex: isDesktop ? 1 : undefined, gap: 22 }}>
@@ -64,8 +61,8 @@ export function About({ onLayout }: { onLayout: (id: string, e: LayoutChangeEven
 }
 
 const styles = StyleSheet.create({
-  frame: { borderRadius: 28, padding: 4, transform: [{ rotate: '-2deg' }] },
-  photo: { borderRadius: 24, borderWidth: 4 },
+  frame: { borderRadius: 18, padding: 8, borderWidth: 1 },
+  photo: { borderRadius: 12 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, padding: 22 },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 12 },
 })

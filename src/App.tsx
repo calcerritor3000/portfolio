@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, ScrollView, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
+import { Animated, Platform, ScrollView, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
@@ -32,6 +32,22 @@ function Portfolio() {
     const y = id === 'inicio' ? 0 : (offsets.current[id] ?? 0) - HEADER_HEIGHT + 8
     scroll.current?.scrollTo({ y: Math.max(0, y), animated: true })
   }, [])
+
+  // Enlaces directos a una sección (p. ej. /#proyectos desde el portafolio 3D): se espera a que esa sección tenga posición
+  useEffect(() => {
+    if (Platform.OS !== 'web') return
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id) return
+    let tries = 0
+    const timer = setInterval(() => {
+      tries++
+      if (offsets.current[id] !== undefined) {
+        clearInterval(timer)
+        setTimeout(() => navigate(id), 150)
+      } else if (tries > 100) clearInterval(timer)
+    }, 100)
+    return () => clearInterval(timer)
+  }, [navigate])
 
   // La sección activa es la última cuyo inicio ya ha pasado por debajo de la cabecera
   const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {

@@ -1,5 +1,4 @@
 import { Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native'
-import { LinearGradient } from 'expo-linear-gradient'
 import { Float, Pop } from '../anim'
 import { ArrowIcon } from './Icons'
 import { PromoVideo } from './Spotlight'
@@ -81,9 +80,9 @@ function Featured({ project }: { project: Project }) {
   return (
     <Card style={{ flexDirection: isDesktop ? 'row' : 'column' }}>
       <View style={[styles.media, { flex: isDesktop ? 0.46 : undefined, height: isMobile ? 330 : 380 }]}>
-        <LinearGradient colors={[colors.accentSoft, colors.surface2]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.surface2 }]} />
         {project.image && (
-          <Float amplitude={10} duration={3000} style={{ zIndex: 1 }}>
+          <Float amplitude={4} duration={3000} style={{ zIndex: 1 }}>
             <Image
               source={project.image}
               accessibilityLabel={`${project.title}: modo claro`}
@@ -93,12 +92,12 @@ function Featured({ project }: { project: Project }) {
           </Float>
         )}
         {project.video ? (
-          <Float amplitude={10} duration={3000} delay={900} style={styles.phoneBack}>
+          <Float amplitude={4} duration={3000} delay={900} style={styles.phoneBack}>
             <PromoVideo src={project.video} poster={project.poster} label={t.spotlight.videoLabel} width={isMobile ? 163 : 191} />
           </Float>
         ) : (
           project.imageDark && (
-          <Float amplitude={10} duration={3000} delay={900} style={styles.phoneBack}>
+          <Float amplitude={4} duration={3000} delay={900} style={styles.phoneBack}>
             <Image
               source={project.imageDark}
               accessibilityLabel={`${project.title}: modo oscuro`}
