@@ -40,7 +40,7 @@ const head = `
     <meta property="og:description" content="Proyectos, tecnologías y trayectoria de Jorge Calcerrada, desarrollador de aplicaciones multiplataforma." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${SITE}/" />
-    <meta property="og:image" content="${SITE}/og-image.jpg" />
+    <meta property="og:image" content="${SITE}/og-jorge-calcerrada.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Jorge Calcerrada · Desarrollador de Aplicaciones Multiplataforma" />
@@ -49,7 +49,7 @@ const head = `
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jorge Calcerrada · Desarrollador" />
     <meta name="twitter:description" content="Proyectos, tecnologías y trayectoria de Jorge Calcerrada, desarrollador de aplicaciones multiplataforma." />
-    <meta name="twitter:image" content="${SITE}/og-image.jpg" />
+    <meta name="twitter:image" content="${SITE}/og-jorge-calcerrada.jpg" />
     <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
