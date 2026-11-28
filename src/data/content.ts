@@ -98,7 +98,10 @@ const TECH = {
   qr: ['React', 'Vite', 'Node.js', 'Express', 'SQLite', 'Stripe', 'PWA'],
   cvn: ['React', 'Node.js', 'Express', 'MySQL', 'JWT', 'PWA'],
   fichajes: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Tailwind CSS'],
+  menteloca: ['ChatGPT', 'Claude', 'ElevenLabs', 'DALL·E', 'Prompt engineering'],
 }
+
+const YOUTUBE = 'https://www.youtube.com/@MenteLoca-y4z'
 
 const REPOS = {
   qr: 'https://github.com/calcerritor3000/App-QR',
@@ -206,6 +209,23 @@ const es: Content = {
       stack: TECH.qr,
       repo: REPOS.qr,
       note: '🚧 Aún no desplegado: se ejecuta en local (guía en el README)',
+    },
+    {
+      id: 'menteloca',
+      title: 'MenteLoca',
+      tag: 'Canal de YouTube · IA generativa',
+      period: '2026',
+      description:
+        'Canal de divulgación (ciencia, tecnología y curiosidades) producido con un flujo de trabajo de IA generativa que he montado yo: del tema al vídeo publicado.',
+      highlights: [
+        'Guiones con ChatGPT y Claude, a partir de prompts propios y revisión de los datos',
+        'Narración con voz sintética de ElevenLabs',
+        'Ilustraciones y miniaturas generadas con ChatGPT (DALL·E)',
+        'Montaje con ayuda de Claude; más de 35 vídeos publicados',
+      ],
+      stack: TECH.menteloca,
+      demo: YOUTUBE,
+      demoLabel: 'Ver el canal',
     },
     {
       id: 'cvn',
@@ -414,6 +434,23 @@ const en: Content = {
       stack: TECH.qr,
       repo: REPOS.qr,
       note: '🚧 Not deployed yet: runs locally (guide in the README)',
+    },
+    {
+      id: 'menteloca',
+      title: 'MenteLoca',
+      tag: 'YouTube channel · Generative AI',
+      period: '2026',
+      description:
+        'Science, tech and curiosities channel produced with a generative-AI workflow I built myself: from topic to published video.',
+      highlights: [
+        'Scripts with ChatGPT and Claude, from my own prompts plus fact-checking',
+        'Narration with ElevenLabs synthetic voice',
+        'Illustrations and thumbnails generated with ChatGPT (DALL·E)',
+        'Editing assisted by Claude; 35+ videos published',
+      ],
+      stack: TECH.menteloca,
+      demo: YOUTUBE,
+      demoLabel: 'Watch the channel',
     },
     {
       id: 'cvn',
