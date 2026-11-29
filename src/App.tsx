@@ -6,6 +6,7 @@ import { Contact } from './components/Contact'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Journey } from './components/Journey'
+import { Method } from './components/Method'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
 import { Spotlight } from './components/Spotlight'
@@ -72,6 +73,7 @@ function Portfolio() {
         <About onLayout={onSectionLayout} />
         <Spotlight onLayout={onSectionLayout} />
         <Projects onLayout={onSectionLayout} />
+        <Method onLayout={onSectionLayout} />
         <Skills onLayout={onSectionLayout} />
         <Journey onLayout={onSectionLayout} />
         <Contact onLayout={onSectionLayout} />

@@ -67,7 +67,7 @@ export function Header({ active, onNavigate }: Props) {
           </View>
         )}
 
-        {width >= 560 && <Button small label="🧊 3D" onPress={open3D} />}
+        {width >= 560 && <Button small label="3D" onPress={open3D} />}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={(lang === 'es' ? 'EN' : 'ES') + ' · ' + t.ui.langSwitch}

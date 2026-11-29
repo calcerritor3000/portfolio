@@ -38,9 +38,6 @@ export function About({ onLayout }: { onLayout: (id: string, e: LayoutChangeEven
               {a.facts.map((f, i) => (
                 <Pop key={f.label} index={i} step={70}>
                   <View style={[styles.fact, { width: isMobile ? 260 : 250 }]}>
-                    <Txt size={20} style={{ lineHeight: 26 }}>
-                      {f.emoji}
-                    </Txt>
                     <View style={{ flexShrink: 1 }}>
                       <Txt size={12} weight="bold" color={colors.accent} style={{ letterSpacing: 0.6, textTransform: 'uppercase', lineHeight: 16 }}>
                         {f.label}

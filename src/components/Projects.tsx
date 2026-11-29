@@ -17,7 +17,7 @@ function Links({ project }: { project: Project }) {
           small
           variant="primary"
           label={project.demoLabel ?? t.ui.seeDemo}
-          icon={<ArrowIcon color="#fff" />}
+          icon={<ArrowIcon color={colors.onAccent} />}
           onPress={() => openUrl(project.demo!)}
         />
       )}
@@ -35,6 +35,7 @@ function Links({ project }: { project: Project }) {
 
 function Body({ project, padding }: { project: Project; padding: number }) {
   const { colors } = useTheme()
+  const { t } = useLang()
   return (
     <View style={{ padding, flex: 1, justifyContent: 'flex-start' }}>
       <View style={styles.meta}>
@@ -61,6 +62,16 @@ function Body({ project, padding }: { project: Project; padding: number }) {
           </View>
         ))}
       </View>
+      {project.decision && (
+        <View style={[styles.decision, { borderLeftColor: colors.accent, backgroundColor: colors.surface2 }]}>
+          <Txt size={12} weight="bold" color={colors.accent} style={{ letterSpacing: 0.6, textTransform: 'uppercase', marginBottom: 4 }}>
+            {t.ui.decision}
+          </Txt>
+          <Txt size={14.5} style={{ lineHeight: 22 }}>
+            {project.decision}
+          </Txt>
+        </View>
+      )}
       <View style={styles.chips}>
         {project.stack.map((s, i) => (
           <Pop key={s} index={i}>
@@ -144,6 +155,7 @@ export function Projects({ onLayout }: { onLayout: (id: string, e: LayoutChangeE
 }
 
 const styles = StyleSheet.create({
+  decision: { borderLeftWidth: 3, borderRadius: 8, paddingVertical: 12, paddingHorizontal: 16, marginBottom: 18 },
   media: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', overflow: 'hidden', paddingHorizontal: 24 },
   phone: {
     width: 165,

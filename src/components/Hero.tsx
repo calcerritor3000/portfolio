@@ -1,83 +1,38 @@
 import { Fragment, useContext } from 'react'
 import { Image, Pressable, StyleSheet, View } from 'react-native'
-import { Appear, Blink, Pulse, ReadyContext, Reveal, useCountUp } from '../anim'
+import { Appear, Pulse, ReadyContext, Reveal, useCountUp } from '../anim'
 import { GitHubIcon, LinkedInIcon } from './Icons'
 import { Button, Card, Container, open3D, openUrl, Txt } from './ui'
 import { links } from '../data/content'
 import { useLang } from '../i18n'
 import { font, useLayout, useTheme } from '../theme'
 
-const CODE = {
-  k: '#ff8a4c',
-  v: '#f3f0e8',
-  p: '#e8c07d',
-  s: '#a8cc8c',
-  b: '#ff8a4c',
-  base: '#b5b0a3',
-}
-
-type Token = [color: string, text: string]
-const base = (text: string): Token => [CODE.base, text]
-
-const CODE_KEYS = {
-  es: { obj: 'jorge', role: 'rol', roleVal: "'Desarrollador DAM'", city: 'ciudad', stack: 'stack', avail: 'disponible', look: 'buscando', lookVal: "'mi primer equipo'" },
-  en: { obj: 'jorge', role: 'role', roleVal: "'DAM Developer'", city: 'city', stack: 'stack', avail: 'available', look: 'lookingFor', lookVal: "'my first team'" },
-}
-
-function codeLines(lang: 'es' | 'en'): Token[][] {
-  const k = CODE_KEYS[lang]
-  return [
-    [[CODE.k, 'const '], [CODE.v, k.obj], base(' = {')],
-    [base('  '), [CODE.p, k.role], base(': '), [CODE.s, k.roleVal], base(',')],
-    [base('  '), [CODE.p, k.city], base(': '), [CODE.s, "'Valencia'"], base(',')],
-    [base('  '), [CODE.p, k.stack], base(': [')],
-    [base('    '), [CODE.s, "'React'"], base(', '), [CODE.s, "'TypeScript'"], base(',')],
-    [base('    '), [CODE.s, "'Node.js'"], base(', '), [CODE.s, "'React Native'"], base(',')],
-    [base('  ],')],
-    [base('  '), [CODE.p, k.avail], base(': '), [CODE.b, 'true'], base(',')],
-    [base('  '), [CODE.p, k.look], base(': '), [CODE.s, k.lookVal], base(',')],
-    [base('}')],
-  ]
-}
-
-function CodeText({ color, text }: { color: string; text: string }) {
+// Panel "Ahora mismo": datos reales y fechados en lugar de una tarjeta de código decorativa
+function NowCard({ ready }: { ready: boolean }) {
+  const { t } = useLang()
+  const { colors } = useTheme()
+  const n = t.now
   return (
-    <Txt size={14} color={color} style={{ fontFamily: font.mono, lineHeight: 24, whiteSpace: 'pre' } as object}>
-      {text}
-    </Txt>
-  )
-}
-
-function CodeCard({ ready }: { ready: boolean }) {
-  const { lang } = useLang()
-  const LINES = codeLines(lang)
-  return (
-    <Appear show={ready} dir="right" distance={60} delay={300} duration={900}>
-      <View style={styles.code} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <View style={styles.codeBar}>
-            <View style={[styles.dot, { backgroundColor: '#ff5f57' }]} />
-            <View style={[styles.dot, { backgroundColor: '#febc2e' }]} />
-            <View style={[styles.dot, { backgroundColor: '#28c840' }]} />
-            <Txt size={12.5} color="#8f8a7e" style={{ marginLeft: 10, fontFamily: font.mono }}>
-              jorge.ts
+    <Appear show={ready} dir="up" distance={30} delay={300} duration={700}>
+      <View style={[styles.now, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <View style={[styles.nowHead, { borderBottomColor: colors.border }]}>
+          <Txt size={14} weight="bold" color={colors.accent} style={{ fontFamily: font.mono }}>
+            {'// ' + n.title.toLowerCase()}
+          </Txt>
+          <Txt size={12.5} muted>
+            {n.updated}
+          </Txt>
+        </View>
+        {n.items.map((it, i) => (
+          <View key={it.label} style={[styles.nowRow, i > 0 && { borderTopWidth: 1, borderTopColor: colors.border }]}>
+            <Txt size={12} weight="bold" muted style={{ letterSpacing: 0.6, textTransform: 'uppercase', lineHeight: 16 }}>
+              {it.label}
+            </Txt>
+            <Txt size={15.5} weight="medium" style={{ lineHeight: 22 }}>
+              {it.value}
             </Txt>
           </View>
-          <View style={{ padding: 22 }}>
-            {LINES.map((line, i) => (
-              <Appear key={i} show={ready} dir="left" distance={14} delay={800 + i * 120} duration={400}>
-                <View style={{ flexDirection: 'row' }}>
-                  {line.map(([color, text], j) => (
-                    <CodeText key={j} color={color} text={text} />
-                  ))}
-                  {i === LINES.length - 1 && (
-                    <Blink>
-                      <CodeText color={CODE.v} text="▍" />
-                    </Blink>
-                  )}
-                </View>
-              </Appear>
-            ))}
-          </View>
+        ))}
       </View>
     </Appear>
   )
@@ -198,7 +153,7 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
           </Appear>
         </View>
         <View style={{ flex: isDesktop ? 0.85 : undefined }}>
-          <CodeCard ready={ready} />
+          <NowCard ready={ready} />
         </View>
       </Container>
 
@@ -234,23 +189,8 @@ const styles = StyleSheet.create({
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 28 },
   socials: { flexDirection: 'row', gap: 14, marginTop: 28 },
   social: { width: 42, height: 42, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  code: {
-    backgroundColor: '#1c1b17',
-    borderWidth: 1,
-    borderColor: '#34322c',
-    borderRadius: 14,
-    overflow: 'hidden',
-  },
-  codeBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    backgroundColor: '#24231f',
-    borderBottomWidth: 1,
-    borderBottomColor: '#34322c',
-  },
-  dot: { width: 11, height: 11, borderRadius: 6 },
+  now: { borderWidth: 1, borderRadius: 14, overflow: 'hidden' },
+  nowHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, paddingVertical: 14, paddingHorizontal: 22, borderBottomWidth: 1 },
+  nowRow: { paddingVertical: 14, paddingHorizontal: 22, gap: 3 },
   stats: { flexDirection: 'row', flexWrap: 'wrap', padding: 12 },
 })

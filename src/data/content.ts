@@ -30,6 +30,8 @@ export interface Project {
   demoLabel?: string
   video?: string
   poster?: string
+  /** La decisión que tomé yo en el proyecto y por qué (se muestra destacada) */
+  decision?: string
 }
 
 export interface TimelineItem {
@@ -55,10 +57,13 @@ export interface Content {
     seeDemo: string
     seeCode: string
     langSwitch: string
+    decision: string
   }
   hero: { title: string[]; accentIndex: number; breakBefore: number }
   stats: { value: string; label: string }[]
-  about: { eyebrow: string; title: string; paragraphs: string[]; facts: { emoji: string; label: string; value: string }[] }
+  about: { eyebrow: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[] }
+  now: { title: string; updated: string; items: { label: string; value: string }[] }
+  method: { eyebrow: string; title: string; subtitle: string; steps: { title: string; text: string }[] }
   spotlight: {
     badge: string
     kicker: string
@@ -114,19 +119,20 @@ const es: Content = {
     role: 'Desarrollador de Aplicaciones Multiplataforma',
     availability: 'Disponible para incorporación inmediata',
     intro:
-      'Técnico en Desarrollo de Aplicaciones con experiencia en programación, bases de datos y redes. Me motivan los proyectos tecnológicos, aprendo rápido y me importa el trabajo bien hecho. Busco crecer en una empresa donde pueda aportar y seguir desarrollándome.',
+      'Terminé DAM en 2026 después de tres prácticas en empresa. He publicado Taskorit, una app de tareas para Android, iOS y web, y ahora estudio un máster en IA. Busco mi primer puesto como desarrollador.',
   },
   nav: [
     { id: 'sobre-mi', label: 'Sobre mí' },
     { id: 'taskorit', label: 'Taskorit' },
     { id: 'proyectos', label: 'Proyectos' },
+    { id: 'metodo', label: 'Cómo trabajo' },
     { id: 'tecnologias', label: 'Tecnologías' },
     { id: 'trayectoria', label: 'Trayectoria' },
     { id: 'contacto', label: 'Contacto' },
   ],
   ui: {
-    explore3d: '🧊 Explorar en 3D',
-    portfolio3d: '🧊 Portafolio 3D',
+    explore3d: 'Explorar en 3D',
+    portfolio3d: 'Portafolio 3D',
     seeProjects: 'Ver proyectos',
     downloadCv: 'Descargar CV',
     writeMe: 'Escríbeme',
@@ -137,8 +143,9 @@ const es: Content = {
     seeDemo: 'Ver demo',
     seeCode: 'Ver código',
     langSwitch: 'View in English',
+    decision: 'Decisión clave',
   },
-  hero: { title: ['Hola,', 'soy', 'Jorge.', 'Creo', 'software', 'que', 'funciona.'], accentIndex: 2, breakBefore: 3 },
+  hero: { title: ['Soy', 'Jorge.', 'Hago', 'apps', 'móviles', 'y', 'web,', 'y', 'las', 'publico.'], accentIndex: 1, breakBefore: 2 },
   stats: [
     { value: '4', label: 'proyectos completos' },
     { value: '3', label: 'prácticas en empresas' },
@@ -154,19 +161,40 @@ const es: Content = {
       'Ahora estoy haciendo un máster en Inteligencia Artificial y busco mi primer puesto como desarrollador, en un equipo donde pueda aportar desde el primer día, aprender de gente con experiencia y seguir creciendo.',
     ],
     facts: [
-      { emoji: '📍', label: 'Ubicación', value: 'Paiporta, Valencia' },
-      { emoji: '🎓', label: 'Formación', value: 'DAM · Máster en IA (en curso)' },
-      { emoji: '💼', label: 'Busco', value: 'Primer puesto como desarrollador' },
-      { emoji: '🗣️', label: 'Idiomas', value: 'Castellano nativo · Inglés B1' },
-      { emoji: '🤝', label: 'Me definen', value: 'Organizado, puntual y con ganas de aprender' },
+      { label: 'Ubicación', value: 'Paiporta, Valencia' },
+      { label: 'Formación', value: 'DAM · Máster en IA (en curso)' },
+      { label: 'Busco', value: 'Primer puesto como desarrollador' },
+      { label: 'Idiomas', value: 'Castellano nativo · Inglés B1' },
+    ],
+  },
+  now: {
+    title: 'Ahora mismo',
+    updated: 'Actualizado en noviembre de 2026',
+    items: [
+      { label: 'Estudiando', value: 'Máster en Inteligencia Artificial (Big School)' },
+      { label: 'Último proyecto', value: 'MenteLoca: vídeos de divulgación hechos con IA' },
+      { label: 'En producción', value: 'Taskorit y este portafolio (web y 3D)' },
+      { label: 'Busco', value: 'Mi primer puesto como desarrollador, en Valencia o en remoto' },
+    ],
+  },
+  method: {
+    eyebrow: 'Método',
+    title: 'Cómo trabajo',
+    subtitle: 'Uso la IA para ir más rápido, pero las decisiones y la revisión son mías.',
+    steps: [
+      { title: 'Entender', text: 'Qué problema hay, para quién, y qué se queda fuera de la primera versión.' },
+      { title: 'Diseñar', text: 'Primero los datos y las pantallas; después el código.' },
+      { title: 'Programar con IA', text: 'Claude y ChatGPT me ayudan a escribir código. Leo y entiendo cada cambio antes de aceptarlo.' },
+      { title: 'Probar', text: 'En el móvil y en el navegador, con lint, tipos y una comprobación automática en cada push.' },
+      { title: 'Publicar', text: 'Lo que hago lo despliego: Taskorit y este portafolio están en internet, no solo en mi ordenador.' },
     ],
   },
   spotlight: {
-    badge: '✨ Nuevo',
+    badge: 'Nuevo',
     kicker: 'Mi app destacada',
     tagline: 'Tu día organizado, de un vistazo.',
     text: 'Tareas, horario semanal y rachas en una sola app. Funciona en Android, iOS y web, se instala como PWA y tus datos se quedan en tu dispositivo.',
-    features: ['Tareas inteligentes', 'Horario semanal', 'Rachas 🔥', 'Modo oscuro', 'Sin cuentas'],
+    features: ['Tareas inteligentes', 'Horario semanal', 'Rachas', 'Modo oscuro', 'Sin cuentas'],
     cta: 'Probar Taskorit gratis',
     videoLabel: 'Anuncio de Taskorit',
   },
@@ -190,6 +218,8 @@ const es: Content = {
         'Modo claro/oscuro y datos solo en el dispositivo',
       ],
       stack: TECH.taskorit,
+      decision:
+        'Los datos se guardan solo en el dispositivo, sin cuentas ni servidor. Se pierde la sincronización, pero la app no pide registrarse y no guarda datos personales de nadie.',
       demoLabel: 'Probar en el navegador',
       ...TASKORIT_MEDIA,
     },
@@ -207,8 +237,10 @@ const es: Content = {
         'API propia con base de datos SQLite local',
       ],
       stack: TECH.qr,
+      decision:
+        'Las reseñas de 4 y 5 estrellas van a Google y las de 1 a 3 a un formulario interno, para que el restaurante se entere de las quejas antes de que se publiquen.',
       repo: REPOS.qr,
-      note: '🚧 Aún no desplegado: se ejecuta en local (guía en el README)',
+      note: 'Aún no desplegado: se ejecuta en local (guía en el README)',
     },
     {
       id: 'menteloca',
@@ -252,13 +284,13 @@ const es: Content = {
         'Aplicación web para registrar la jornada laboral de los empleados: fichaje de entradas y salidas, autenticación segura y panel de administración.',
       highlights: ['Autenticación con Firebase', 'Registro de fichajes en tiempo real', 'Panel de administración', 'Interfaz responsive'],
       stack: TECH.fichajes,
-      note: '🔒 Código privado (proyecto de empresa)',
+      note: 'Código privado (proyecto de empresa)',
     },
   ],
   skillsSection: {
     eyebrow: 'Tecnologías',
-    title: 'Mi caja de herramientas',
-    subtitle: 'Con lo que trabajo habitualmente y lo que estoy aprendiendo.',
+    title: 'Con qué trabajo',
+    subtitle: 'Lo que uso habitualmente y lo que estoy aprendiendo.',
   },
   skills: [
     {
@@ -282,7 +314,6 @@ const es: Content = {
         'Asistentes de IA en el desarrollo',
       ],
     },
-    { group: 'Competencias', items: ['Trabajo en equipo', 'Resolución de problemas', 'Aprendizaje rápido', 'Adaptabilidad', 'Independencia', 'Puntualidad y compromiso'] },
   ],
   journeySection: { eyebrow: 'Trayectoria', title: 'Experiencia y formación', experience: 'Experiencia', education: 'Formación' },
   experience: [
@@ -317,8 +348,8 @@ const es: Content = {
     { title: 'Idiomas', place: 'Castellano nativo · Inglés B1 (Trinity College London)', period: '2024', text: 'Certificación oficial de nivel intermedio en inglés.' },
   ],
   contact: {
-    title: '¿Trabajamos juntos?',
-    text: 'Busco mi primera oportunidad como desarrollador. Si tienes una propuesta o solo quieres charlar, escríbeme.',
+    title: 'Escríbeme',
+    text: 'Busco mi primer puesto como desarrollador. Lo más rápido es un correo o un mensaje por LinkedIn.',
     form: {
       name: 'Tu nombre',
       email: 'Tu email',
@@ -339,19 +370,20 @@ const en: Content = {
     role: 'Cross-Platform Application Developer',
     availability: 'Available to start immediately',
     intro:
-      'Application development technician with experience in programming, databases and networking. I love tech projects, I learn fast and I care about doing things well. I am looking to grow in a company where I can contribute and keep improving.',
+      'I finished my DAM degree in 2026 after three company internships. I have shipped Taskorit, a task app for Android, iOS and the web, and I am now studying a Master’s in AI. I am looking for my first developer role.',
   },
   nav: [
     { id: 'sobre-mi', label: 'About' },
     { id: 'taskorit', label: 'Taskorit' },
     { id: 'proyectos', label: 'Projects' },
+    { id: 'metodo', label: 'How I work' },
     { id: 'tecnologias', label: 'Skills' },
     { id: 'trayectoria', label: 'Experience' },
     { id: 'contacto', label: 'Contact' },
   ],
   ui: {
-    explore3d: '🧊 Explore in 3D',
-    portfolio3d: '🧊 3D Portfolio',
+    explore3d: 'Explore in 3D',
+    portfolio3d: '3D Portfolio',
     seeProjects: 'See projects',
     downloadCv: 'Download CV',
     writeMe: 'Email me',
@@ -362,8 +394,9 @@ const en: Content = {
     seeDemo: 'Live demo',
     seeCode: 'View code',
     langSwitch: 'Ver en español',
+    decision: 'Key decision',
   },
-  hero: { title: ["Hi,", "I'm", 'Jorge.', 'I', 'build', 'software', 'that', 'works.'], accentIndex: 2, breakBefore: 3 },
+  hero: { title: ["I'm", 'Jorge.', 'I', 'build', 'mobile', 'and', 'web', 'apps,', 'and', 'ship', 'them.'], accentIndex: 1, breakBefore: 2 },
   stats: [
     { value: '4', label: 'finished projects' },
     { value: '3', label: 'company internships' },
@@ -379,19 +412,40 @@ const en: Content = {
       'I am now studying a Master’s in Artificial Intelligence and looking for my first developer role, in a team where I can contribute from day one, learn from experienced people and keep growing.',
     ],
     facts: [
-      { emoji: '📍', label: 'Location', value: 'Paiporta, Valencia (Spain)' },
-      { emoji: '🎓', label: 'Education', value: 'DAM degree · AI Master (in progress)' },
-      { emoji: '💼', label: 'Looking for', value: 'My first developer role' },
-      { emoji: '🗣️', label: 'Languages', value: 'Spanish (native) · English B1' },
-      { emoji: '🤝', label: 'People say I am', value: 'Organised, punctual and eager to learn' },
+      { label: 'Location', value: 'Paiporta, Valencia (Spain)' },
+      { label: 'Education', value: 'DAM degree · AI Master (in progress)' },
+      { label: 'Looking for', value: 'My first developer role' },
+      { label: 'Languages', value: 'Spanish (native) · English B1' },
+    ],
+  },
+  now: {
+    title: 'Right now',
+    updated: 'Updated November 2026',
+    items: [
+      { label: 'Studying', value: 'Master’s in Artificial Intelligence (Big School)' },
+      { label: 'Latest project', value: 'MenteLoca: science videos made with AI' },
+      { label: 'In production', value: 'Taskorit and this portfolio (web and 3D)' },
+      { label: 'Looking for', value: 'My first developer role, in Valencia or remote' },
+    ],
+  },
+  method: {
+    eyebrow: 'Process',
+    title: 'How I work',
+    subtitle: 'I use AI to move faster, but the decisions and the reviews are mine.',
+    steps: [
+      { title: 'Understand', text: 'What the problem is, who it is for, and what stays out of the first version.' },
+      { title: 'Design', text: 'Data and screens first; code after.' },
+      { title: 'Code with AI', text: 'Claude and ChatGPT help me write code. I read and understand every change before accepting it.' },
+      { title: 'Test', text: 'On the phone and in the browser, with lint, types and an automatic check on every push.' },
+      { title: 'Ship', text: 'What I build, I deploy: Taskorit and this portfolio are live, not just on my laptop.' },
     ],
   },
   spotlight: {
-    badge: '✨ New',
+    badge: 'New',
     kicker: 'My featured app',
     tagline: 'Your day, organised at a glance.',
     text: 'Tasks, weekly schedule and streaks in a single app. It runs on Android, iOS and the web, installs as a PWA and your data stays on your device.',
-    features: ['Smart tasks', 'Weekly schedule', 'Streaks 🔥', 'Dark mode', 'No sign-up'],
+    features: ['Smart tasks', 'Weekly schedule', 'Streaks', 'Dark mode', 'No sign-up'],
     cta: 'Try Taskorit for free',
     videoLabel: 'Taskorit promo video',
   },
@@ -415,6 +469,8 @@ const en: Content = {
         'Light/dark mode and data stored only on the device',
       ],
       stack: TECH.taskorit,
+      decision:
+        'Data is stored only on the device, with no accounts or server. You lose sync, but the app needs no sign-up and keeps nobody’s personal data.',
       demoLabel: 'Try it in the browser',
       ...TASKORIT_MEDIA,
     },
@@ -432,8 +488,10 @@ const en: Content = {
         'Own API with a local SQLite database',
       ],
       stack: TECH.qr,
+      decision:
+        '4 and 5-star reviews go to Google and 1 to 3-star ones to an internal form, so the restaurant hears about complaints before they are published.',
       repo: REPOS.qr,
-      note: '🚧 Not deployed yet: runs locally (guide in the README)',
+      note: 'Not deployed yet: runs locally (guide in the README)',
     },
     {
       id: 'menteloca',
@@ -471,10 +529,10 @@ const en: Content = {
       description: 'Web app to record employees’ working hours: clock in and out, secure authentication and an admin panel.',
       highlights: ['Firebase authentication', 'Real-time clock-in records', 'Admin panel', 'Responsive interface'],
       stack: TECH.fichajes,
-      note: '🔒 Private code (company project)',
+      note: 'Private code (company project)',
     },
   ],
-  skillsSection: { eyebrow: 'Skills', title: 'My toolbox', subtitle: 'What I use day to day and what I am learning.' },
+  skillsSection: { eyebrow: 'Skills', title: 'What I work with', subtitle: 'What I use day to day and what I am learning.' },
   skills: [
     {
       group: 'Programming',
@@ -497,7 +555,6 @@ const en: Content = {
         'AI assistants for development',
       ],
     },
-    { group: 'Soft skills', items: ['Teamwork', 'Problem solving', 'Fast learner', 'Adaptability', 'Independence', 'Punctuality and commitment'] },
   ],
   journeySection: { eyebrow: 'Experience', title: 'Experience and education', experience: 'Experience', education: 'Education' },
   experience: [
@@ -532,8 +589,8 @@ const en: Content = {
     { title: 'Languages', place: 'Spanish (native) · English B1 (Trinity College London)', period: '2024', text: 'Official intermediate-level English certificate.' },
   ],
   contact: {
-    title: 'Shall we work together?',
-    text: 'I am looking for my first opportunity as a developer. If you have an offer or just want to chat, drop me a line.',
+    title: 'Get in touch',
+    text: 'I am looking for my first developer role. The quickest way is an email or a LinkedIn message.',
     form: {
       name: 'Your name',
       email: 'Your email',
