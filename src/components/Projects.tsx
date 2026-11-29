@@ -5,7 +5,7 @@ import { PromoVideo } from './Spotlight'
 import { Button, Card, Chip, openUrl, Reveal, Section, Txt } from './ui'
 import { type Project } from '../data/content'
 import { useLang } from '../i18n'
-import { useLayout, useTheme } from '../theme'
+import { font, useLayout, useTheme } from '../theme'
 
 function Links({ project }: { project: Project }) {
   const { t } = useLang()
@@ -33,12 +33,15 @@ function Links({ project }: { project: Project }) {
   )
 }
 
-function Body({ project, padding }: { project: Project; padding: number }) {
+function Body({ project, padding, index }: { project: Project; padding: number; index: number }) {
   const { colors } = useTheme()
   const { t } = useLang()
   return (
     <View style={{ padding, flex: 1, justifyContent: 'flex-start' }}>
       <View style={styles.meta}>
+        <Txt size={13} weight="bold" color={colors.accent} style={{ fontFamily: font.mono }}>
+          {String(index + 1).padStart(2, '0')}
+        </Txt>
         <Chip label={project.tag} accent />
         <Txt size={13.5} muted>
           {project.period}
@@ -120,7 +123,7 @@ function Featured({ project }: { project: Project }) {
         )}
       </View>
       <View style={{ flex: isDesktop ? 0.54 : undefined }}>
-        <Body project={project} padding={isMobile ? 24 : 40} />
+        <Body project={project} index={0} padding={isMobile ? 24 : 40} />
       </View>
     </Card>
   )
@@ -145,7 +148,7 @@ export function Projects({ onLayout }: { onLayout: (id: string, e: LayoutChangeE
         {rest.map((p, i) => (
           <Reveal key={p.title} delay={i * 100} style={{ flexGrow: 1, flexBasis: 320 }}>
             <Card style={{ flex: 1 }}>
-              <Body project={p} padding={isMobile ? 24 : 28} />
+              <Body project={p} index={i + 1} padding={isMobile ? 24 : 28} />
             </Card>
           </Reveal>
         ))}

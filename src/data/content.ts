@@ -201,7 +201,7 @@ const es: Content = {
   projectsSection: {
     eyebrow: 'Proyectos',
     title: 'Cosas que he construido',
-    subtitle: 'Desde una app móvil propia hasta un TFG con mapa en tiempo real.',
+    subtitle: 'Qué hice en cada uno y qué decidí yo, sin exagerar.',
   },
   projects: [
     {
@@ -232,7 +232,6 @@ const es: Content = {
         'SaaS B2B para restaurantes: el cliente escanea un QR en la mesa, ve su cuenta, la divide a partes iguales y paga al instante con Stripe.',
       highlights: [
         'Pago de la cuenta (o de su parte) con Stripe',
-        'Filtro inteligente de reseñas: 4-5 estrellas a Google, 1-3 a un formulario interno',
         'PWA instalable y monorepo con npm workspaces',
         'API propia con base de datos SQLite local',
       ],
@@ -452,7 +451,7 @@ const en: Content = {
   projectsSection: {
     eyebrow: 'Projects',
     title: 'Things I have built',
-    subtitle: 'From my own mobile app to a final degree project with a real-time map.',
+    subtitle: 'What I did in each one and what I decided myself, without overselling.',
   },
   projects: [
     {
@@ -483,7 +482,6 @@ const en: Content = {
         'B2B SaaS for restaurants: customers scan a QR code on the table, see their bill, split it evenly and pay instantly with Stripe.',
       highlights: [
         'Pay the bill (or your share) with Stripe',
-        'Smart review filter: 4-5 stars go to Google, 1-3 to an internal form',
         'Installable PWA and monorepo with npm workspaces',
         'Own API with a local SQLite database',
       ],

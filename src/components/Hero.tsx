@@ -1,7 +1,6 @@
 import { Fragment, useContext } from 'react'
 import { Image, Pressable, StyleSheet, View } from 'react-native'
 import { Appear, Pulse, ReadyContext, Reveal, useCountUp } from '../anim'
-import { GitHubIcon, LinkedInIcon } from './Icons'
 import { Button, Card, Container, open3D, openUrl, Txt } from './ui'
 import { links } from '../data/content'
 import { useLang } from '../i18n'
@@ -38,19 +37,16 @@ function NowCard({ ready }: { ready: boolean }) {
   )
 }
 
-function SocialButton({ label, url, children }: { label: string; url: string; children: React.ReactNode }) {
+// Contacto en texto plano: más directo que una fila de iconos
+function TextLink({ label, url }: { label: string; url: string }) {
   const { colors } = useTheme()
   return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={label}
-      onPress={() => openUrl(url)}
-      style={({ hovered }: { hovered?: boolean; pressed: boolean }) => [
-        styles.social,
-        { backgroundColor: colors.surface, borderColor: hovered ? colors.accent : colors.border, transform: [{ translateY: hovered ? -3 : 0 }] },
-      ]}
-    >
-      {children}
+    <Pressable accessibilityRole="link" onPress={() => openUrl(url)}>
+      {({ hovered }: { hovered?: boolean; pressed: boolean }) => (
+        <Txt size={14.5} weight="medium" color={hovered ? colors.accent : colors.text} style={{ textDecorationLine: 'underline', textDecorationColor: colors.border } as object}>
+          {label}
+        </Txt>
+      )}
     </Pressable>
   )
 }
@@ -144,12 +140,11 @@ export function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
             <Button label={t.ui.downloadCv} variant="text" onPress={() => openUrl(links.cv)} />
           </Appear>
           <Appear show={ready} dir="up" delay={680} style={styles.socials}>
-            <SocialButton label="GitHub" url={links.github}>
-              <GitHubIcon color={colors.muted} />
-            </SocialButton>
-            <SocialButton label="LinkedIn" url={links.linkedin}>
-              <LinkedInIcon color={colors.muted} />
-            </SocialButton>
+            <TextLink label="LinkedIn" url={links.linkedin} />
+            <Txt size={14.5} muted>·</Txt>
+            <TextLink label="GitHub" url={links.github} />
+            <Txt size={14.5} muted>·</Txt>
+            <TextLink label={links.email} url={'mailto:' + links.email} />
           </Appear>
         </View>
         <View style={{ flex: isDesktop ? 0.85 : undefined }}>
@@ -187,8 +182,7 @@ const styles = StyleSheet.create({
   },
   title: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, marginTop: 18, marginBottom: 20 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 28 },
-  socials: { flexDirection: 'row', gap: 14, marginTop: 28 },
-  social: { width: 42, height: 42, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  socials: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 24 },
   now: { borderWidth: 1, borderRadius: 14, overflow: 'hidden' },
   nowHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, paddingVertical: 14, paddingHorizontal: 22, borderBottomWidth: 1 },
   nowRow: { paddingVertical: 14, paddingHorizontal: 22, gap: 3 },
