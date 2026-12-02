@@ -47,6 +47,7 @@ export interface Content {
   ui: {
     explore3d: string
     portfolio3d: string
+    enter3d: string
     seeProjects: string
     downloadCv: string
     writeMe: string
@@ -64,6 +65,7 @@ export interface Content {
   about: { eyebrow: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[] }
   now: { title: string; updated: string; items: { label: string; value: string }[] }
   method: { eyebrow: string; title: string; subtitle: string; steps: { title: string; text: string }[] }
+  world3d: { eyebrow: string; title: string; subtitle: string; items: { title: string; text: string }[]; controls: string; cta: string; imageAlt: string }
   spotlight: {
     badge: string
     kicker: string
@@ -125,6 +127,7 @@ const es: Content = {
     { id: 'sobre-mi', label: 'Sobre mí' },
     { id: 'taskorit', label: 'Taskorit' },
     { id: 'proyectos', label: 'Proyectos' },
+    { id: 'mundo-3d', label: 'Portafolio 3D' },
     { id: 'metodo', label: 'Cómo trabajo' },
     { id: 'tecnologias', label: 'Tecnologías' },
     { id: 'trayectoria', label: 'Trayectoria' },
@@ -133,6 +136,7 @@ const es: Content = {
   ui: {
     explore3d: 'Explorar en 3D',
     portfolio3d: 'Portafolio 3D',
+    enter3d: 'Entrar en 3D',
     seeProjects: 'Ver proyectos',
     downloadCv: 'Descargar CV',
     writeMe: 'Escríbeme',
@@ -176,6 +180,19 @@ const es: Content = {
       { label: 'En producción', value: 'Taskorit y este portafolio (web y 3D)' },
       { label: 'Busco', value: 'Mi primer puesto como desarrollador, en Valencia o en remoto' },
     ],
+  },
+  world3d: {
+    eyebrow: 'Portafolio 3D',
+    title: 'Este portafolio también se puede recorrer',
+    subtitle: 'Hice una versión en 3D: un pequeño mundo por el que te mueves con un muñeco y vas encontrando mis proyectos.',
+    items: [
+      { title: 'Proyectos en carteles', text: 'Cada proyecto tiene su cartel, con captura, tecnologías y enlaces a la demo y al código.' },
+      { title: 'CV y contacto', text: 'Mi habitación, el CV, GitHub, LinkedIn y el correo, cada uno en su sitio del mapa.' },
+      { title: 'Minijuegos', text: 'Una bolera y un campo de fútbol. No sirven para nada, pero me lo pasé bien haciéndolos.' },
+    ],
+    controls: 'Ordenador: WASD o flechas para moverte y E para interactuar. Móvil: joystick y botones en pantalla.',
+    cta: 'Entrar al portafolio 3D',
+    imageAlt: 'Vista desde arriba del portafolio 3D: la plaza central, los carteles de proyectos y los enlaces',
   },
   method: {
     eyebrow: 'Método',
@@ -375,6 +392,7 @@ const en: Content = {
     { id: 'sobre-mi', label: 'About' },
     { id: 'taskorit', label: 'Taskorit' },
     { id: 'proyectos', label: 'Projects' },
+    { id: 'mundo-3d', label: '3D portfolio' },
     { id: 'metodo', label: 'How I work' },
     { id: 'tecnologias', label: 'Skills' },
     { id: 'trayectoria', label: 'Experience' },
@@ -383,6 +401,7 @@ const en: Content = {
   ui: {
     explore3d: 'Explore in 3D',
     portfolio3d: '3D Portfolio',
+    enter3d: 'Enter 3D',
     seeProjects: 'See projects',
     downloadCv: 'Download CV',
     writeMe: 'Email me',
@@ -426,6 +445,19 @@ const en: Content = {
       { label: 'In production', value: 'Taskorit and this portfolio (web and 3D)' },
       { label: 'Looking for', value: 'My first developer role, in Valencia or remote' },
     ],
+  },
+  world3d: {
+    eyebrow: '3D portfolio',
+    title: 'You can also walk through this portfolio',
+    subtitle: 'I built a 3D version: a small world where you move a character around and find my projects along the way.',
+    items: [
+      { title: 'Projects on boards', text: 'Each project has its own board, with a screenshot, tech stack and links to the demo and the code.' },
+      { title: 'CV and contact', text: 'My room, my CV, GitHub, LinkedIn and email, each in its own spot on the map.' },
+      { title: 'Mini-games', text: 'A bowling alley and a football pitch. They serve no purpose, but I had fun building them.' },
+    ],
+    controls: 'Desktop: WASD or arrow keys to move and E to interact. Mobile: on-screen joystick and buttons.',
+    cta: 'Enter the 3D portfolio',
+    imageAlt: 'Top view of the 3D portfolio: the central square, the project boards and the links',
   },
   method: {
     eyebrow: 'Process',

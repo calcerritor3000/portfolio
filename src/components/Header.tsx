@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons'
+import { ArrowIcon, CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons'
 import { Appear, ReadyContext } from '../anim'
 import { Button, Container, open3D, Txt } from './ui'
 import { useLang } from '../i18n'
@@ -18,7 +18,7 @@ export function Header({ active, onNavigate }: Props) {
   const [open, setOpen] = useState(false)
   const ready = useContext(ReadyContext)
   // Con 6 secciones, el menú completo solo cabe en pantallas anchas
-  const compact = width < 1060
+  const compact = width < 1220
 
   const go = (id: string) => {
     setOpen(false)
@@ -67,7 +67,7 @@ export function Header({ active, onNavigate }: Props) {
           </View>
         )}
 
-        {width >= 560 && <Button small label="3D" onPress={open3D} />}
+        {width >= 560 && <Button small label={t.ui.enter3d} icon={<ArrowIcon color={colors.text} />} onPress={open3D} />}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={(lang === 'es' ? 'EN' : 'ES') + ' · ' + t.ui.langSwitch}
